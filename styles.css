@@ -848,8 +848,11 @@ button {
 
   .hero-image,
   .hero-image.has-image {
-    background-size: auto 100%;
-    background-position: 54% center;
+    /* Show the complete eyes photograph on phones without cropping it. */
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #211d1b;
   }
 
   .hero-shade {
@@ -985,7 +988,13 @@ button {
   }
 
   .site-footer {
+    /* Show the complete ending photograph on phones without cropping it. */
+    min-height: 100svh;
     padding: 48px 15px 60px;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #211d1b;
   }
 }
 
