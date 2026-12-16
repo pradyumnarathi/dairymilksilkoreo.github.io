@@ -1,0 +1,1503 @@
+/* =========================================================
+   BHUMI — THE PERSONAL SCRAPBOOK
+   Full-width scrapbook pages and photo memories
+   ========================================================= */
+
+:root {
+  --paper: #f4eee3;
+  --paper-light: #fffaf0;
+  --paper-deep: #e9decd;
+  --ink: #3b332d;
+  --muted: #8c7c6c;
+  --line: #d9cbb8;
+  --tape: rgba(222,197,151,.65);
+  --sage: #aab5a0;
+  --rose: #d8b5aa;
+  --blue: #aab9c3;
+  --brown: #80634d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #e9dfd1;
+  background-image:
+    radial-gradient(ellipse at 12% 20%, rgba(255,255,255,.7), transparent 32%),
+    radial-gradient(ellipse at 85% 65%, rgba(201,178,148,.25), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(255,250,240,.5), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(125,100,75,.025) 0,
+      rgba(125,100,75,.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  color: var(--ink);
+}
+
+.hero-note {
+  display: none;
+}
+
+.intro {
+  padding-bottom: 80px;
+}
+
+/* ---------------------------------------------------------
+   SCRAPBOOK INDEX
+   --------------------------------------------------------- */
+
+.chapter-index {
+  max-width: 900px;
+  margin: 0 auto 125px;
+  padding: 0 28px;
+}
+
+.index-paper {
+  position: relative;
+  max-width: 720px;
+  margin: auto;
+  padding: clamp(28px,6vw,62px) clamp(25px,7vw,76px);
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255,255,255,.9), transparent 35%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 35px,
+      rgba(162,144,121,.11) 36px
+    ),
+    #fbf7ef;
+  border: 1px solid #e3d8c8;
+  box-shadow:
+    0 18px 55px rgba(76,58,40,.12),
+    0 2px 5px rgba(76,58,40,.06);
+  transform: rotate(-.35deg);
+}
+
+.index-paper::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 42%;
+  width: 100px;
+  height: 25px;
+  background: var(--tape);
+  transform: rotate(-3deg);
+  opacity: .8;
+}
+
+.index-paper h2 {
+  font: italic 400 clamp(35px,5vw,54px)/1.1 var(--serif);
+  margin: 0;
+  color: #4c4035;
+}
+
+.index-note {
+  font: italic 14px var(--serif);
+  color: #998675;
+  margin: 9px 0 28px;
+}
+
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(150,128,103,.25);
+}
+
+.index-list li {
+  border-bottom: 1px dashed rgba(150,128,103,.27);
+}
+
+.index-list a {
+  display: grid;
+  grid-template-columns: 38px 1fr 20px;
+  gap: 12px;
+  align-items: center;
+  min-height: 39px;
+  text-decoration: none;
+  color: #51463b;
+  transition: padding .2s ease,color .2s ease;
+}
+
+.index-list a:hover {
+  padding-left: 7px;
+  color: #9a725e;
+}
+
+.index-number {
+  font: 12px var(--sans);
+  letter-spacing: .08em;
+  color: #aa9279;
+}
+
+.index-chapter-title {
+  font: 400 15px var(--serif);
+}
+
+.index-arrow {
+  font-size: 12px;
+  color: #aa9279;
+  text-align: right;
+}
+
+.index-scribble {
+  display: block;
+  text-align: right;
+  margin-top: 24px;
+  font: italic 18px 'Caveat',var(--serif);
+  color: #a07e6a;
+  transform: rotate(-3deg);
+}
+
+/* ---------------------------------------------------------
+   CHAPTER ENVIRONMENT
+   --------------------------------------------------------- */
+
+.story-layout {
+  grid-template-columns: 105px minmax(0,900px);
+  gap: 38px;
+}
+
+.chapter {
+  position: relative;
+  display: block;
+  padding: 85px 0 110px;
+  border-top: 0;
+  scroll-margin-top: 82px;
+  isolation: isolate;
+}
+
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 5% -20px;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(255,255,255,.7), transparent 38%),
+    radial-gradient(ellipse at 90% 80%, rgba(201,178,148,.2), transparent 38%);
+  pointer-events: none;
+}
+
+.chapter:nth-child(odd) {
+  --chapter-accent: #d8b5aa;
+}
+
+.chapter:nth-child(even) {
+  --chapter-accent: #aab9c3;
+}
+
+.chapter-heading-mobile {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   DECORATIVE STICKERS
+   --------------------------------------------------------- */
+
+.chapter-scrap {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #e7d9c6;
+  box-shadow: 2px 5px 12px rgba(0,0,0,.16);
+  font-size: 27px;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,.12));
+  animation: stickerFloat 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.chapter-scrap-one {
+  top: 7%;
+  left: 5%;
+  transform: rotate(-13deg);
+}
+
+.chapter-scrap-two {
+  right: 5%;
+  bottom: 9%;
+  transform: rotate(11deg);
+  animation-delay: -2s;
+}
+
+@keyframes stickerFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+/* ---------------------------------------------------------
+   MOVING SCRAPBOOK BANNERS
+   --------------------------------------------------------- */
+
+.chapter-marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 108%;
+  margin: 0 -4% 26px;
+  padding: 8px 0;
+  background: #d8c4a7;
+  color: #65513f;
+  transform: rotate(-1deg);
+  font: 10px var(--sans);
+  letter-spacing: .13em;
+}
+
+.chapter-marquee span {
+  flex-shrink: 0;
+  min-width: 100%;
+  animation: scrapbookMarquee 32s linear infinite;
+}
+
+@keyframes scrapbookMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* ---------------------------------------------------------
+   NOTEBOOK / PAGE TURNING
+   --------------------------------------------------------- */
+
+.notebook {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.notebook-stage {
+  position: relative;
+  min-height: 650px;
+  perspective: 1800px;
+  isolation: isolate;
+}
+
+/* The new layout has no central book binding. */
+.notebook-binding {
+  display: none !important;
+}
+
+/* Shared page structure. */
+.notebook-page {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 650px;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid #e3d4c0;
+  border-radius: 4px;
+  background-color: #fffaf0;
+  background-image:
+    radial-gradient(ellipse at 8% 9%, rgba(255,255,255,.95), transparent 35%),
+    radial-gradient(ellipse at 94% 88%, rgba(215,194,164,.18), transparent 36%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 34px,
+      rgba(158,143,120,.09) 35px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196,151,137,.13) 0 1px,
+      transparent 1px 100%
+    );
+  box-shadow:
+    0 18px 45px rgba(74,54,35,.13),
+    0 3px 9px rgba(74,54,35,.06),
+    inset 0 0 28px rgba(182,151,115,.07);
+  opacity: 0;
+  visibility: hidden;
+  transform: rotateY(5deg) translateX(18px) scale(.99);
+  transform-origin: left center;
+  transition:
+    opacity .32s ease,
+    transform .42s cubic-bezier(.2,.7,.2,1),
+    visibility .32s;
+  pointer-events: none;
+}
+
+/* Soft paper edge and aged-paper details. */
+.notebook-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 0 0, rgba(175,143,108,.11), transparent 25%),
+    radial-gradient(ellipse at 100% 100%, rgba(175,143,108,.1), transparent 28%);
+  pointer-events: none;
+}
+
+.notebook-page::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 52px;
+  height: 18px;
+  background: rgba(222,197,151,.48);
+  transform: rotate(4deg);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.notebook-page.is-active {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+.notebook-page.turned-forward {
+  z-index: 1;
+  opacity: 0;
+  transform: rotateY(-13deg) translateX(-18px);
+  transform-origin: left center;
+}
+
+.notebook-page.turned-backward {
+  z-index: 1;
+  opacity: 0;
+  transform: rotateY(13deg) translateX(18px);
+  transform-origin: right center;
+}
+
+.notebook-page.arriving-forward {
+  animation: pageArriveForward .44s ease both;
+}
+
+.notebook-page.arriving-backward {
+  animation: pageArriveBack .44s ease both;
+}
+
+@keyframes pageArriveForward {
+  from { opacity: .15; transform: rotateY(8deg) translateX(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pageArriveBack {
+  from { opacity: .15; transform: rotateY(-8deg) translateX(-22px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------
+   NEW FULL-WIDTH SINGLE-PAGE DESIGN
+   --------------------------------------------------------- */
+
+.scrapbook-single-page {
+  background-color: #fffaf0;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.95), transparent 34%),
+    radial-gradient(ellipse at 90% 90%, rgba(218,195,164,.22), transparent 38%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 35px,
+      rgba(162,144,121,.105) 36px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196,151,137,.14) 0 1px,
+      transparent 1px 100%
+    );
+}
+
+.single-page-inner {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 650px;
+  padding: clamp(34px,5vw,62px) clamp(25px,7vw,76px) 70px;
+}
+
+/* Soft torn-paper-style inset decoration. */
+.single-page-inner::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(179,151,119,.2);
+  pointer-events: none;
+}
+
+.single-page-heading {
+  position: relative;
+  margin: 0 auto 28px;
+  max-width: 720px;
+}
+
+.single-page-heading::after {
+  content: " ";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: 22px;
+  background: linear-gradient(90deg,var(--chapter-accent,#c8a58f),transparent);
+}
+
+.chapter-kicker {
+  display: block;
+  margin-bottom: 13px;
+  color: #aa8f79;
+  font: 9px var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.single-page-date {
+  display: block;
+  margin: 0 0 12px;
+  color: #b19a83;
+  font: italic 13px 'Caveat',cursive;
+}
+
+.single-page-title {
+  max-width: 680px;
+  margin: 0;
+  color: #4a3c32;
+  font: italic 400 clamp(34px,5vw,54px)/1.08 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.chapter-intro {
+  max-width: 650px;
+  margin: 0 0 28px;
+  color: #8d7663;
+  font: italic 18px/1.6 var(--serif);
+}
+
+.single-page-content {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  color: #574b41;
+  font: 14px/1.9 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.single-page-content p {
+  margin: 0 0 17px;
+  user-select: text;
+}
+
+.single-page-content p:last-child {
+  margin-bottom: 0;
+}
+
+.single-page-content strong {
+  color: #765343;
+  font-weight: 700;
+}
+
+.single-page-content em {
+  color: #876b59;
+}
+
+.single-page-continuation {
+  display: block;
+  margin: 0 0 18px;
+  color: #ad927b;
+  font: italic 14px 'Caveat',cursive;
+}
+
+.single-page-decoration {
+  position: absolute;
+  right: 34px;
+  bottom: 35px;
+  color: #b49783;
+  font: italic 18px 'Caveat',cursive;
+  transform: rotate(-5deg);
+}
+
+.single-page-inner .page-number {
+  z-index: 2;
+  bottom: 22px;
+}
+
+/* A little extra visual character on alternating pages. */
+.scrapbook-single-page:nth-of-type(even) {
+  background-color: #fff9ed;
+}
+
+.scrapbook-single-page:nth-of-type(even) .single-page-inner::before {
+  border-style: dashed;
+  border-color: rgba(179,151,119,.24);
+}
+
+/* ---------------------------------------------------------
+   FULL-WIDTH PHOTO MEMORY PAGES
+   --------------------------------------------------------- */
+
+.scrapbook-photo-page {
+  background-color: #f7f0e4;
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(255,255,255,.95), transparent 34%),
+    radial-gradient(ellipse at 90% 90%, rgba(208,185,151,.25), transparent 38%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(145,120,91,.025) 0,
+      rgba(145,120,91,.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.scrapbook-photo-page .single-page-inner {
+  padding-top: clamp(30px,4vw,48px);
+}
+
+.scrapbook-photo-page .single-page-heading {
+  margin-bottom: 24px;
+}
+
+.single-page-photo-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 30px 34px;
+  align-items: start;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.single-page-photo-grid .memory-media {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 10px 30px;
+  background: #fffefa;
+  border: 1px solid rgba(140,119,94,.16);
+  box-shadow: 0 8px 18px rgba(65,48,33,.16);
+  transform: rotate(-2.5deg);
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease;
+}
+
+.single-page-photo-grid .memory-media:nth-child(even) {
+  transform: rotate(2.5deg) translateY(12px);
+}
+
+.single-page-photo-grid .memory-media:nth-child(3n) {
+  transform: rotate(-1deg) translateY(5px);
+}
+
+.single-page-photo-grid .memory-media:hover {
+  z-index: 3;
+  transform: rotate(0) scale(1.035);
+  box-shadow: 0 14px 24px rgba(65,48,33,.22);
+}
+
+.single-page-photo-grid .memory-media::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 35%;
+  width: 52px;
+  height: 18px;
+  background: rgba(221,190,145,.65);
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+
+.single-page-photo-grid .memory-media img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  background: #f1eadf;
+  cursor: zoom-in;
+}
+
+.single-page-photo-grid .memory-media figcaption {
+  min-height: 22px;
+  padding-top: 9px;
+  color: #8e7664;
+  text-align: center;
+  font: italic 15px 'Caveat',cursive;
+}
+
+.single-page-photo-grid .image-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.single-page-photo-grid .memory-media video,
+.single-page-photo-grid .memory-media audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.single-page-photo-grid .memory-media:nth-child(odd) {
+  margin-top: 3px;
+}
+
+.single-page-photo-grid .memory-media:nth-child(even) {
+  margin-top: 16px;
+}
+
+/* One photograph gets a larger, more intimate presentation. */
+.single-page-photo-grid:has(.memory-media:only-child) {
+  grid-template-columns: minmax(0,1fr);
+  max-width: 480px;
+}
+
+.single-page-photo-grid .memory-media:only-child {
+  padding: 13px 13px 34px;
+  transform: rotate(-1deg);
+}
+
+.single-page-photo-grid .memory-media:only-child img {
+  max-height: 470px;
+}
+
+/* ---------------------------------------------------------
+   LEGACY PHOTO / MEDIA SUPPORT
+   --------------------------------------------------------- */
+
+.memory-media {
+  position: relative;
+}
+
+.memory-media img {
+  max-width: 100%;
+}
+
+.memory-media figcaption {
+  overflow-wrap: anywhere;
+}
+
+.keepsake-note {
+  position: relative;
+  display: flex;
+  min-height: 260px;
+  margin: 18px 8px;
+  padding: 28px 22px;
+  flex-direction: column;
+  justify-content: center;
+  background: #f2e2b7;
+  color: #6b5845;
+  box-shadow: 3px 8px 15px rgba(65,48,33,.14);
+  transform: rotate(2deg);
+}
+
+.keepsake-note::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 34%;
+  width: 62px;
+  height: 17px;
+  background: rgba(255,255,255,.56);
+  transform: rotate(-4deg);
+}
+
+.keepsake-stamp {
+  color: #a08466;
+  font: 8px var(--sans);
+  letter-spacing: .18em;
+}
+
+.keepsake-note p {
+  margin: 16px 0;
+  font: italic 17px/1.5 var(--serif);
+}
+
+.keepsake-doodle {
+  align-self: flex-end;
+  color: #a47f69;
+  font: italic 15px 'Caveat',cursive;
+}/* ---------------------------------------------------------
+   PAGE NUMBERS
+   --------------------------------------------------------- */
+
+.page-number {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  color: #a58e78;
+  font: 10px var(--sans);
+  letter-spacing: .15em;
+}
+
+/* ---------------------------------------------------------
+   PAGE CONTROLS
+   --------------------------------------------------------- */
+
+.notebook-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 24px 0 0;
+}
+
+.page-arrow,
+.page-prev,
+.page-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 38px;
+  border: 1px solid #cdbba5;
+  border-radius: 50%;
+  background: #fff8ed;
+  color: #766453;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(70,51,33,.08);
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.page-arrow:hover:not(:disabled),
+.page-prev:hover:not(:disabled),
+.page-next:hover:not(:disabled) {
+  background: #e9ddcc;
+  transform: translateY(-2px) rotate(-5deg);
+  box-shadow: 0 5px 10px rgba(70,51,33,.12);
+}
+
+.page-arrow:disabled,
+.page-prev:disabled,
+.page-next:disabled {
+  opacity: .32;
+  cursor: default;
+  transform: none;
+}
+
+.page-status {
+  min-width: 64px;
+  color: #8f7965;
+  font: 10px var(--sans);
+  letter-spacing: .14em;
+  text-align: center;
+}
+
+.page-hint {
+  margin: 10px 0 0 !important;
+  color: #927b67 !important;
+  font: italic 15px 'Caveat',cursive !important;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   INTERACTIVE PEEL-UP STICKY NOTE
+   --------------------------------------------------------- */
+
+.chapter-peel {
+  position: relative;
+  width: 148px;
+  min-height: 52px;
+  margin: 32px max(5%,calc((100% - 990px)/2)) 0 auto;
+  padding: 12px 13px;
+  background: #f0dfa8;
+  color: #66533d;
+  box-shadow: 2px 5px 12px rgba(65,48,33,.12);
+  transform: rotate(3deg);
+  cursor: pointer;
+  transition: transform .3s ease,min-height .3s ease;
+  font: italic 14px 'Caveat',cursive;
+}
+
+.chapter-peel::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 43%;
+  width: 48px;
+  height: 14px;
+  background: rgba(255,255,255,.55);
+  transform: rotate(-4deg);
+}
+
+.chapter-peel span,
+.chapter-peel strong {
+  display: block;
+}
+
+.chapter-peel strong {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-weight: 400;
+  transition: max-height .3s ease,opacity .3s ease;
+}
+
+.chapter-peel:hover,
+.chapter-peel:focus {
+  transform: rotate(0) translateY(-3px);
+}
+
+.chapter-peel:hover strong,
+.chapter-peel:focus strong {
+  max-height: 40px;
+  opacity: 1;
+  margin-top: 5px;
+}
+
+/* ---------------------------------------------------------
+   SPARKLE CURSOR TRAIL
+   --------------------------------------------------------- */
+
+.cursor-sparkle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  color: #b69a77;
+  font-size: 12px;
+  animation: sparkle-away .85s ease-out forwards;
+  text-shadow: 0 1px 4px rgba(255,255,255,.7);
+}
+
+@keyframes sparkle-away {
+  0% {
+    opacity: .8;
+    transform: translate(-50%,-50%) scale(.7) rotate(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%,-24px) scale(1.4) rotate(35deg);
+  }
+}
+
+/* ---------------------------------------------------------
+   ENDING PHOTO AND TEXT
+   --------------------------------------------------------- */
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  min-height: 100svh !important;
+  height: auto !important;
+  padding: 60px 24px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #211d1b !important;
+  background-image: url("./assets/ending/bhumi.webp") !important;
+  background-size: cover !important;
+  background-position: center 38% !important;
+  background-repeat: no-repeat !important;
+  border: none;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.04) 35%,
+    rgba(0,0,0,.62) 100%
+  ) !important;
+  pointer-events: none;
+}
+
+.site-footer p {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 8px;
+  color: #fffdf8 !important;
+  font: italic 42px var(--serif) !important;
+  text-shadow:
+    0 2px 12px rgba(0,0,0,.8),
+    0 0 24px rgba(0,0,0,.35) !important;
+}
+
+.site-footer span {
+  position: relative;
+  z-index: 1;
+  color: #fff8eb !important;
+  font: italic 17px 'Caveat',cursive !important;
+  text-shadow: 0 2px 9px rgba(0,0,0,.9) !important;
+}
+
+/* ---------------------------------------------------------
+   FINAL KEEPSAKE
+   --------------------------------------------------------- */
+
+.final-keepsake {
+  max-width: 520px;
+  margin: 0 auto 32px;
+  padding: 10px 10px 24px;
+  background: #fffdf8;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18);
+  transform: rotate(-.8deg);
+}
+
+.final-keepsake img {
+  max-height: 54vh;
+  object-fit: contain;
+  background: #f0e9df;
+}
+
+/* ---------------------------------------------------------
+   MOBILE DESIGN
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+
+  .chapter-index {
+    margin: 0 auto 75px;
+    padding: 0 19px;
+  }
+
+  .index-paper {
+    padding: 31px 23px 36px;
+  }
+
+  .index-chapter-title {
+    font-size: 14px;
+  }
+
+  .index-list a {
+    min-height: 37px;
+    grid-template-columns: 31px 1fr 16px;
+    gap: 8px;
+  }
+
+  .story-layout {
+    display: block;
+    padding: 0 15px 65px;
+  }
+
+  .chapter {
+    padding: 65px 12px 78px;
+  }
+
+  .chapter-scrap {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .chapter-scrap-one {
+    left: 2%;
+    top: 5%;
+  }
+
+  .chapter-scrap-two {
+    right: 2%;
+    bottom: 8%;
+  }
+
+  .chapter-marquee {
+    margin-bottom: 18px;
+    font-size: 9px;
+  }
+
+  .notebook {
+    max-width: 100%;
+  }
+
+  .notebook-stage {
+    min-height: 620px;
+  }
+
+  .notebook-page {
+    min-height: 620px;
+  }
+
+  .single-page-inner {
+    min-height: 620px;
+    padding: 38px 23px 65px;
+  }
+
+  .single-page-inner::before {
+    inset: 9px;
+  }
+
+  .single-page-heading {
+    margin-bottom: 23px;
+  }
+
+  .single-page-title {
+    font-size: clamp(30px,7vw,42px);
+  }
+
+  .chapter-intro {
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 23px;
+  }
+
+  .single-page-content {
+    font-size: 13px;
+    line-height: 1.82;
+  }
+
+  .single-page-content p {
+    margin-bottom: 15px;
+  }
+
+  .single-page-decoration {
+    right: 24px;
+    bottom: 34px;
+  }
+
+  .single-page-photo-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px 17px;
+    max-width: 100%;
+  }
+
+  .single-page-photo-grid .memory-media {
+    padding: 7px 7px 22px;
+  }
+
+  .single-page-photo-grid .memory-media img {
+    max-height: 220px;
+  }
+
+  .single-page-photo-grid .memory-media figcaption {
+    font-size: 13px;
+  }
+
+  .single-page-photo-grid .memory-media:nth-child(even) {
+    transform: rotate(2deg) translateY(8px);
+  }
+
+  .single-page-photo-grid .memory-media:nth-child(odd) {
+    transform: rotate(-2deg);
+  }
+
+  .single-page-photo-grid .memory-media:only-child img {
+    max-height: 390px;
+  }
+
+  .notebook-controls {
+    gap: 17px;
+    margin-top: 20px;
+  }
+
+  .page-arrow,
+  .page-prev,
+  .page-next {
+    width: 39px;
+    height: 36px;
+  }
+
+  .chapter-peel {
+    margin-right: 8%;
+  }
+
+  .keepsake-note {
+    min-height: 190px;
+    margin: 12px 3px;
+    padding: 18px 13px;
+  }
+
+  .keepsake-note p {
+    font-size: 14px;
+  }
+
+  .site-footer {
+    background-position: center center !important;
+  }
+
+  .site-footer p {
+    font-size: 34px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   SMALL PHONES
+   --------------------------------------------------------- */
+
+@media (max-width: 420px) {
+
+  .chapter {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .notebook-stage {
+    min-height: 600px;
+  }
+
+  .notebook-page {
+    min-height: 600px;
+  }
+
+  .single-page-inner {
+    min-height: 600px;
+    padding: 32px 17px 62px;
+  }
+
+  .single-page-inner::before {
+    inset: 7px;
+  }
+
+  .single-page-title {
+    font-size: 29px;
+  }
+
+  .chapter-intro {
+    font-size: 15px;
+  }
+
+  .single-page-content {
+    font-size: 12px;
+    line-height: 1.78;
+  }
+
+  .single-page-photo-grid {
+    grid-template-columns: 1fr;
+    max-width: 290px;
+    gap: 19px;
+  }
+
+  .single-page-photo-grid .memory-media {
+    padding: 9px 9px 25px;
+  }
+
+  .single-page-photo-grid .memory-media img {
+    max-height: 300px;
+  }
+
+  .single-page-photo-grid .memory-media:nth-child(even) {
+    transform: rotate(2deg);
+  }
+
+  .single-page-photo-grid .memory-media:nth-child(odd) {
+    transform: rotate(-2deg);
+  }
+
+  .single-page-photo-grid .memory-media:only-child img {
+    max-height: 390px;
+  }
+
+  .notebook-controls {
+    gap: 13px;
+  }
+
+  .page-status {
+    min-width: 55px;
+    font-size: 9px;
+  }
+
+  .chapter-scrap {
+    width: 37px;
+    height: 37px;
+    font-size: 18px;
+  }
+
+  .site-footer p {
+    font-size: 30px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .notebook-page,
+  .page-arrow,
+  .page-prev,
+  .page-next,
+  .single-page-photo-grid .memory-media,
+  .chapter-peel {
+    transition: none !important;
+  }
+
+  .notebook-page.arriving-forward,
+  .notebook-page.arriving-backward,
+  .chapter-scrap,
+  .chapter-marquee span,
+  .cursor-sparkle {
+    animation: none !important;
+  }
+}
+/* BHUMI — BLUSH PINK FLORAL WALLPAPER */
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: #f6e5e9;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      rgba(255,248,249,.12),
+      rgba(255,248,249,.12)
+    ),
+    url("./assets/scrapbook-wallpaper.png")
+      center center / cover no-repeat;
+}
+
+.intro,
+.story-layout,
+.chapter,
+.chapter-index {
+  background-color: transparent;
+}
+
+.chapter::before {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255,248,249,.12),
+      transparent 75%
+    );
+}
+
+@media (max-width: 760px) {
+  body::before {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* =========================================================
+   BHUMI — SOLID SCRAPBOOK PAPER ON EVERY CHAPTER
+   ========================================================= */
+
+/* Every active scrapbook page must have an opaque paper surface. */
+.notebook-page,
+.notebook-page.is-active {
+  background-color: #fffaf0 !important;
+  opacity: 1;
+}
+
+/* Extend the paper texture across the entire page, including its top. */
+.notebook-page {
+  background-image:
+    radial-gradient(
+      ellipse at 8% 9%,
+      rgba(255,255,255,.95),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 94% 88%,
+      rgba(215,194,164,.18),
+      transparent 36%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 34px,
+      rgba(158,143,120,.09) 35px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196,151,137,.13) 0 1px,
+      transparent 1px 100%
+    ) !important;
+}
+
+/* Keep the top of every chapter's notebook stage solid. */
+.notebook-stage {
+  background: #fffaf0;
+}
+
+/* Keep the floral wallpaper outside the actual notebook. */
+.chapter,
+.story-layout {
+  background-color: transparent;
+}
+
+/* Preserve the paper surface on mobile too. */
+@media (max-width: 760px) {
+  .notebook-stage {
+    background: #fffaf0;
+  }
+
+  .notebook-page {
+    background-color: #fffaf0 !important;
+  }
+}
+
+/* =========================================================
+   BHUMI — RESTORE SOLID PAPER ON EVERY CHAPTER
+   ========================================================= */
+
+/* Every chapter gets a continuous, opaque scrapbook surface. */
+.chapter,
+.chapter:nth-child(odd),
+.chapter:nth-child(even) {
+  background: rgba(255,250,240,.96) !important;
+  background-color: #fffaf0 !important;
+}
+
+/* Keep the notebook and its surrounding area consistent. */
+.notebook,
+.notebook-stage {
+  background: transparent !important;
+}
+
+/* Every individual notebook page stays opaque. */
+.notebook-page,
+.notebook-page.is-active {
+  background-color: #fffaf0 !important;
+}
+
+/* Preserve the paper texture. */
+.notebook-page {
+  background-image:
+    radial-gradient(
+      ellipse at 8% 9%,
+      rgba(255,255,255,.95),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 94% 88%,
+      rgba(215,194,164,.18),
+      transparent 36%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 34px,
+      rgba(158,143,120,.09) 35px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196,151,137,.13) 0 1px,
+      transparent 1px 100%
+    ) !important;
+}
+
+/* =========================================================
+   BHUMI — FULLY OPENING CLASSIFIED NOTES
+   ========================================================= */
+
+/* Keep the yellow note above the floating decorations. */
+.chapter-peel {
+  position: relative;
+  z-index: 12;
+  width: 190px;
+  min-height: 58px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  overflow: visible;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    width .35s ease,
+    min-height .35s ease,
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+/* Make the note heading easy to read. */
+.chapter-peel > span {
+  display: block;
+  position: relative;
+  z-index: 2;
+  padding-right: 5px;
+  color: #71583e;
+  font: italic 17px 'Caveat', cursive;
+}
+
+/* Keep the message hidden until the note is clicked. */
+.chapter-peel > strong {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  color: #70583f;
+  font: italic 16px/1.55 'Caveat', cursive;
+  transition:
+    max-height .4s ease,
+    opacity .3s ease,
+    margin .3s ease;
+}
+
+/* On click, expand the note and show the entire message. */
+.chapter-peel.is-open {
+  z-index: 20;
+  width: min(290px, 85%);
+  min-height: 120px;
+  padding: 17px 19px;
+  overflow: visible;
+  transform: rotate(-1deg) translateY(-5px);
+  box-shadow: 5px 12px 24px rgba(65,48,33,.22);
+}
+
+.chapter-peel.is-open > strong {
+  max-height: 300px;
+  overflow: visible;
+  opacity: 1;
+  margin-top: 13px;
+}
+
+/* Keep the floating stickers away from the note on the right. */
+.chapter-scrap {
+  z-index: 4;
+}
+
+.chapter-scrap-one {
+  left: 4%;
+  right: auto;
+  top: 7%;
+}
+
+.chapter-scrap-two {
+  left: 4%;
+  right: auto;
+  bottom: 9%;
+}
+
+/* Keep the note readable on phones too. */
+@media (max-width: 760px) {
+  .chapter-peel {
+    width: 175px;
+    margin-right: 5%;
+  }
+
+  .chapter-peel.is-open {
+    width: min(270px, 88%);
+    min-height: 120px;
+  }
+
+  .chapter-scrap-one {
+    left: 2%;
+  }
+
+  .chapter-scrap-two {
+    left: 2%;
+    right: auto;
+  }
+}
