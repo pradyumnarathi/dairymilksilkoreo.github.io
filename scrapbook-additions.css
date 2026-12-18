@@ -1501,3 +1501,14 @@ body::before {
     right: auto;
   }
 }
+
+
+/* FINAL MOBILE ENDING PHOTO FIX */
+@media (max-width: 760px) {
+  .site-footer {
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-color: #211d1b !important;
+  }
+}
