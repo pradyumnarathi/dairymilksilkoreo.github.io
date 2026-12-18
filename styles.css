@@ -667,6 +667,7 @@ button {
 }
 
 
+
 /* ---------------- ENDING PHOTO / FOOTER ---------------- */
 
 .site-footer {
@@ -683,7 +684,7 @@ button {
 
   background-color: #211d1b;
   background-image: url("./assets/ending/bhumi.webp");
-  background-size: cover;
+  background-size: contain;
   background-position: center center;
   background-repeat: no-repeat;
 
@@ -695,7 +696,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.18);
   pointer-events: none;
 }
 
@@ -719,8 +720,10 @@ button {
 @media (max-width: 760px) {
   .site-footer {
     min-height: 100svh;
-    background-size: cover;
+    padding: 40px 15px;
+    background-size: contain;
     background-position: center center;
+    background-repeat: no-repeat;
   }
 
   .site-footer p {
@@ -731,7 +734,6 @@ button {
     font-size: 18px;
   }
 }
-
 /* ---------------- LIGHTBOX ---------------- */
 
 .lightbox {
