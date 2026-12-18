@@ -1512,3 +1512,85 @@ body::before {
     background-color: #211d1b !important;
   }
 }
+
+/* =====================================================
+   BHUMI — FINAL RESPONSIVE ENDING PHOTOGRAPH
+   Use a real image element to prevent portrait cropping.
+   ===================================================== */
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: 0;
+  overflow: hidden;
+  background: #211d1b !important;
+  background-image: none !important;
+}
+
+.site-footer .footer-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.05) 35%,
+    rgba(0,0,0,.55) 100%
+  );
+  pointer-events: none;
+}
+
+.site-footer .footer-message {
+  position: relative;
+  z-index: 2;
+  padding: 30px 18px;
+  text-align: center;
+}
+
+.site-footer .footer-message p {
+  margin: 0 0 8px;
+  color: #fffdf8;
+  font: italic 42px var(--serif);
+  text-shadow: 0 2px 12px rgba(0,0,0,.8);
+}
+
+.site-footer .footer-message span {
+  color: #fff8eb;
+  font: italic 20px 'Caveat', cursive;
+  text-shadow: 0 2px 9px rgba(0,0,0,.9);
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    min-height: 100svh;
+  }
+
+  .site-footer .footer-photo {
+    object-fit: contain;
+  }
+
+  .site-footer .footer-message p {
+    font-size: 34px;
+  }
+
+  .site-footer .footer-message span {
+    font-size: 18px;
+  }
+}
